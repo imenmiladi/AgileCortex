@@ -1,0 +1,136 @@
+.main-content {
+  background-color: #F2F4FF;
+  box-sizing: border-box;
+}
+
+/* Header */
+.header {
+  font-family: 'Lato';
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 1%;
+}
+
+.search-bar {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  border: 1px solid #0051A2;
+  padding: 10px;
+  gap: 5%;
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  width: 95%;
+  background-color: transparent;
+}
+
+.search-bar input::placeholder {
+  font-family: 'Lato';
+  background-color: #F2F4FF;
+  padding-bottom: 5px;
+  font-size: 15px;
+  color: #000;
+}
+
+.profile {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-right: 2%;
+  border-left: 1px solid #bfc5cc;
+  padding-left: 2%;
+}
+
+.profile-img {
+  border-radius: 100%;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background-color: #0051A2;
+}
+
+/* Welcome Section */
+.welcome {
+  margin: 20px;
+  font-family: 'Lato';
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.welcome h1 {
+  font-size: 30px;
+}
+
+.welcome p {
+  font-size: 20px;
+}
+/* Chat Input Bar */
+.chat {
+  background-color: white;
+  width: 60%;
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: fixed;
+  bottom: 20px;
+  left: 26%;
+  z-index: 1000;
+}
+
+.chat input {
+  border: none;
+  outline: none;
+  width: 96%;
+}
+
+.chat input::placeholder {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: #000;
+}
+
+.send-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #0051A2;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+}
+
+.send-btn:hover:not(:disabled) {
+  background-color: #003d7a;
+}
+
+.send-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.send-btn:focus-visible {
+  outline: 2px solid #0051A2;
+  outline-offset: 2px;
+}
+
+.send-btn:disabled {
+  background-color: #9fb8d1;
+  cursor: not-allowed;
+  opacity: 0.75;
+}

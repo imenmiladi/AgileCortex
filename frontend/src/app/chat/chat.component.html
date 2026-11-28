@@ -1,0 +1,56 @@
+<div class="main-content">
+  <header class="header">
+    <div class="search-bar">
+      <fa-icon [icon]="faMagnifyingGlass"></fa-icon>
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        name="searchQuery"
+        placeholder="Search recent chats ..."
+      />
+    </div>
+
+    <div class="profile">
+      <div class="profile-img">
+        <fa-icon [icon]="faUser"></fa-icon>
+      </div>
+      <span class="username">Wajd Harrar</span>
+    </div>
+  </header>
+
+  <hr />
+
+  <section>
+    <div class="welcome">
+      <h1>Welcome to AgileCortex</h1>
+      <p>How can I assist your workflow today?</p>
+    </div>
+  </section>
+
+    <section class="chat-view">
+
+      <div class="response-box" *ngIf="response">
+        <p>{{ response }}</p>
+      </div>
+
+      <form (submit)="handleSendMessage($event)">
+        <div class="chat">
+          <fa-icon [icon]="faPaperclip"></fa-icon>
+          <input
+            type="text"
+            [(ngModel)]="message"
+            name="message"
+            placeholder="Ask anything ..."
+          />
+          <button
+            type="submit"
+            class="send-btn"
+            [disabled]="isLoading"
+            aria-label="Send message"
+            >
+                <fa-icon [icon]="faPaperPlane"></fa-icon>
+            </button>
+        </div>
+      </form>
+    </section>
+</div>

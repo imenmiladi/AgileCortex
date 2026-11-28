@@ -5,3 +5,14 @@ __pycache__/
 node_modules/
 dist/
 .DS_Store
+.frontend/package-lock.json
+# See http://help.github.com/ignore-files/ for more about ignoring files.
+
+frontend/.editorconfig
+frontend/.gitignore
+frontend/.vscode/
+frontend/README.md
+frontend/angular.json
+frontend/package-lock.json
+frontend/vite.config.js
+frontend/package.json
