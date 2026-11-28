@@ -100,16 +100,14 @@ def search_issues(jql: str, max_results: int = 20) -> list[dict]:
 
 @lru_cache
 def get_board_id() -> int:
-    data = _request(
-        "GET",
-        "/rest/agile/1.0/board",
-        params={"projectKeyOrId": project_key(), "type": "scrum"},
-    )
+    """Board du projet. Dans un projet « équipe gérée », le board est de type « simple »
+    (pas « scrum ») : on ne filtre donc pas sur le type et on préfère un board scrum s'il existe."""
+    data = _request("GET", "/rest/agile/1.0/board", params={"projectKeyOrId": project_key()})
     boards = data.get("values", [])
     if not boards:
-        raise JiraError(f"Aucun board Scrum trouvé pour le projet {project_key()}")
-    return boards[0]["id"]
-
+        raise JiraError(f"Aucun board trouvé pour le projet {project_key()}")
+    scrum = [b for b in boards if b.get("type") == "scrum"]
+    return (scrum or boards)[0]["id"]
 
 def list_sprints() -> list[dict]:
     """Sprints actifs et à venir du projet."""
