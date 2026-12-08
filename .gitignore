@@ -14,3 +14,7 @@ frontend/.vscode/
 frontend/README.md
 qdrant_data/
 frontend/.angular
+git add .
+frontend/angular.json
+frontend/package-lock.json
+frontend/package.json
