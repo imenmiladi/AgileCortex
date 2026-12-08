@@ -54,8 +54,8 @@ class RoutingDecision(BaseModel):
 
     next: Literal["rag", "jira", "risk", "finish"]
     subtask: str = Field(description="Sous-tâche à confier à l'agent choisi")
-    reasoning: str = ""
-    confidence: float = Field(default=1.0, ge=0.0, le=1.0)
+    reasoning: str
+    confidence: float = Field(ge=0.0, le=1.0)
 
 
 class Citation(BaseModel):
@@ -126,7 +126,7 @@ class GraphState(BaseModel):
     user_role: UserRole = UserRole.DEVELOPER
 
     # Routage
-    next_agent: AgentName | None = None
+    next_agent: Literal["rag", "jira", "risk", "finish"] | None = None
     subtask: str | None = None
     routing_history: list[RoutingDecision] = Field(default_factory=list)
 

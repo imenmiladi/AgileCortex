@@ -4,7 +4,18 @@
 }
 .content {
     flex: 1;
+    min-width: 0;
     padding: 1.5rem;
     overflow-y: auto;
-      background-color: #F2F4FF;
+    background-color: #F7F9FD;
+}
+
+@media (max-width: 700px) {
+    .app-shell > app-sidebar {
+        display: none;
+    }
+
+    .content {
+        padding: 12px;
+    }
 }

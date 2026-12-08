@@ -1,56 +1,115 @@
 <div class="main-content">
   <header class="header">
-    <div class="search-bar">
-      <fa-icon [icon]="faMagnifyingGlass"></fa-icon>
+    <label class="search-bar">
+      <fa-icon [icon]="faMagnifyingGlass" aria-hidden="true"></fa-icon>
       <input
-        type="text"
+        type="search"
         [(ngModel)]="searchQuery"
         name="searchQuery"
-        placeholder="Search recent chats ..."
+        placeholder="Rechercher une conversation"
+        aria-label="Rechercher une conversation"
       />
-    </div>
+    </label>
 
     <div class="profile">
-      <div class="profile-img">
-        <fa-icon [icon]="faUser"></fa-icon>
+      <div class="profile-img"><fa-icon [icon]="faUser"></fa-icon></div>
+      <div class="profile-copy">
+        <span class="username">Wajd Harrar</span>
+        <span class="profile-role">Équipe delivery</span>
       </div>
-      <span class="username">Wajd Harrar</span>
     </div>
   </header>
 
-  <hr />
+  <section class="welcome" *ngIf="messages.length === 0">
+    <div class="welcome-icon"><fa-icon [icon]="faHexagonNodes"></fa-icon></div>
+    <p class="eyebrow">Votre assistant de delivery</p>
+    <h1>Bonjour Wajd, que souhaitez-vous faire&nbsp;?</h1>
+    <p class="welcome-copy">
+      Retrouvez vos tickets, explorez la documentation et suivez vos sprints au même endroit.
+    </p>
 
-  <section>
-    <div class="welcome">
-      <h1>Welcome to AgileCortex</h1>
-      <p>How can I assist your workflow today?</p>
+    <div class="quick-prompts" aria-label="Suggestions de requêtes">
+      <button type="button" class="suggestion" (click)="message = 'Liste les tickets du sprint en cours'">
+        <span class="suggestion-icon jira-icon">J</span>
+        <span><strong>Suivre un sprint</strong><small>Voir les tickets en cours</small></span>
+      </button>
+      <button type="button" class="suggestion" (click)="message = 'Calcule la vélocité des sprints terminés'">
+        <span class="suggestion-icon metrics-icon">↗</span>
+        <span><strong>Analyser la vélocité</strong><small>Consulter les métriques Scrum</small></span>
+      </button>
+      <button type="button" class="suggestion" (click)="message = 'Recherche le guide de paiement dans Confluence'">
+        <span class="suggestion-icon docs-icon">文</span>
+        <span><strong>Chercher un guide</strong><small>Explorer Confluence</small></span>
+      </button>
     </div>
   </section>
 
-    <section class="chat-view">
-
-      <div class="response-box" *ngIf="response">
-        <p>{{ response }}</p>
+  <section class="chat-view">
+    <div class="conversation" aria-live="polite">
+      <div
+        *ngFor="let chatMessage of messages"
+        class="message-row"
+        [class.user-row]="chatMessage.role === 'user'"
+        [class.assistant-row]="chatMessage.role === 'assistant'"
+      >
+        <div class="message-content">
+          <span class="message-author">{{ chatMessage.role === 'user' ? 'Vous' : 'AgileCortex' }}</span>
+          <p
+            class="message-bubble"
+            [class.error-bubble]="chatMessage.isError"
+            [innerHTML]="formatMessage(chatMessage.content)"
+          ></p>
+        </div>
       </div>
 
-      <form (submit)="handleSendMessage($event)">
-        <div class="chat">
-          <fa-icon [icon]="faPaperclip"></fa-icon>
-          <input
-            type="text"
-            [(ngModel)]="message"
-            name="message"
-            placeholder="Ask anything ..."
-          />
-          <button
-            type="submit"
-            class="send-btn"
-            [disabled]="isLoading"
-            aria-label="Send message"
-            >
-                <fa-icon [icon]="faPaperPlane"></fa-icon>
-            </button>
+      <div class="message-row assistant-row" *ngIf="isLoading">
+        <div class="message-content">
+          <span class="message-author">AgileCortex</span>
+          <p class="message-bubble loading-bubble">Je prépare une réponse…</p>
         </div>
-      </form>
-    </section>
+      </div>
+
+      <div class="approval-card" *ngIf="pendingApproval">
+        <div class="approval-heading">
+          <span class="approval-icon">!</span>
+          <div>
+            <strong>Confirmation requise</strong>
+            <p>Vérifiez l’action Jira avant de continuer.</p>
+          </div>
+        </div>
+        <p class="approval-question">{{ pendingApproval }}</p>
+        <div class="approval-actions">
+          <button type="button" class="approve-btn" [disabled]="isLoading" (click)="respondToApproval(true)">
+            Approuver
+          </button>
+          <button type="button" class="reject-btn" [disabled]="isLoading" (click)="respondToApproval(false)">
+            Refuser
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <form class="composer-form" (submit)="handleSendMessage($event)">
+      <div class="chat">
+        <fa-icon class="composer-icon" [icon]="faPaperclip" aria-hidden="true"></fa-icon>
+        <input
+          type="text"
+          [(ngModel)]="message"
+          name="message"
+          placeholder="Posez votre question à AgileCortex…"
+          aria-label="Votre message"
+          [disabled]="isLoading || !!pendingApproval"
+        />
+        <button
+          type="submit"
+          class="send-btn"
+          [disabled]="isLoading || !!pendingApproval || !message.trim()"
+          aria-label="Envoyer le message"
+        >
+          <fa-icon [icon]="faPaperPlane"></fa-icon>
+        </button>
+      </div>
+      <p class="composer-note">AgileCortex peut faire des erreurs. Vérifiez les informations importantes.</p>
+    </form>
+  </section>
 </div>

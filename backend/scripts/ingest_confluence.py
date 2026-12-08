@@ -22,6 +22,7 @@ load_dotenv()
 
 QDRANT_URL = os.getenv("QDRANT_URL")
 QDRANT_COLLECTION = os.getenv("QDRANT_COLLECTION")
+QDRANT_PATH = os.getenv("QDRANT_PATH")  # dossier local (sans serveur) si renseigné
 EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME")
 
 def storage_to_readable_text(storage_html: str) -> str:
@@ -70,7 +71,7 @@ def ingest_confluence_to_qadrant(space_key: str | None = None) -> dict[str , int
     sample_vec = model.encode(["warmup"],normalize_embeddings=True)
     vector_size = len(sample_vec[0])
 
-    qdrant = QdrantClient(QDRANT_URL)
+    qdrant = QdrantClient(path=QDRANT_PATH) if QDRANT_PATH else QdrantClient(QDRANT_URL)
     ensure_collection(qdrant,QDRANT_COLLECTION,vector_size)
 
     page_ids = list_confluence_page_ids(target_space)

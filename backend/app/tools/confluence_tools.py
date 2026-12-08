@@ -22,6 +22,7 @@ load_dotenv()
 
 QDRANT_URL = os.getenv("QDRANT_URL")
 QDRANT_COLLECTION = os.getenv("QDRANT_COLLECTION")
+QDRANT_PATH = os.getenv("QDRANT_PATH")
 EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME")
 
 _Model : SentenceTransformer | None = None
@@ -36,7 +37,7 @@ def _get_embeding_model() -> SentenceTransformer:
 def _get_qdrant_client() -> QdrantClient:
     global _Qdrant
     if _Qdrant is None:
-        _Qdrant = QdrantClient(url=QDRANT_URL)
+                _Qdrant = QdrantClient(path=QDRANT_PATH) if QDRANT_PATH else QdrantClient(url=QDRANT_URL)
     return _Qdrant
 
 def search_confluence_docs(query:str,limit:int=5,space_key:str | None=None, score_threshold:float | None=None) -> list[dict[str,Any]]:

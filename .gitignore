@@ -12,7 +12,5 @@ frontend/.editorconfig
 frontend/.gitignore
 frontend/.vscode/
 frontend/README.md
-frontend/angular.json
-frontend/package-lock.json
-frontend/vite.config.js
-frontend/package.json
+qdrant_data/
+frontend/.angular
