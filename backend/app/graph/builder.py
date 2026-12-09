@@ -5,6 +5,9 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from app.graph.state import GraphState
 from app.graph.supervisor import supervisor_node
 
+from langchain_core.messages import AIMessage
+from langgraph.errors import GraphRecursionError
+
 FINAL_ANSWER_PROMPT = """Tu rédiges la réponse finale d'AgileCortex en français.
 Réponds directement à la dernière demande de l'utilisateur à partir des résultats
 des spécialistes et des outils présents dans cette conversation.
@@ -21,15 +24,31 @@ Règles :
 def build_graph():
     from app.agents.jira_agent import build_jira_agent
     from app.agents.rag_agent import confluence_agent
-    from app.agents.risk_agent import build_jira_metrics_agent
+    from app.agents.risk_agent import build_jira_metrics_agent_graph
     from app.graph.llm import get_llm
 
     jira_agent = build_jira_agent()
-    risk_agent = build_jira_metrics_agent(get_llm())
+    risk_agent = build_jira_metrics_agent_graph()
+
 
     def run_rag(state: GraphState) -> dict:
-        result = confluence_agent.invoke({"messages": state.messages})
-        return {"messages": result["messages"]}
+        msgs = list(state.messages)
+        if state.subtask:
+            msgs.append(HumanMessage(content=f"Sous-tâche actuelle : {state.subtask}"))
+
+        try:
+            result = confluence_agent.invoke(
+                {"messages": msgs},
+                config={"recursion_limit": 6},
+            )
+            # Return only newly generated messages so state.messages stays clean
+            new_messages = result["messages"][len(msgs):]
+            return {"messages": new_messages}
+        except GraphRecursionError:
+            fallback = AIMessage(
+                content="Impossible de finaliser la recherche Confluence dans la limite d'étapes autorisée."
+            )
+            return {"messages": [fallback]}
 
     def run_jira(state: GraphState) -> dict:
         result = jira_agent.invoke({"messages": state.messages})

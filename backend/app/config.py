@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     jira_default_issue_type: str = "Story"
 
     # LLM & RAG
-    llm_provider: Literal["ollama", "groq"] = "ollama"
+    llm_provider: Literal["ollama", "groq"] = "groq"
     groq_api_key: SecretStr = SecretStr("")
     ollama_base_url: str = "http://localhost:11434"
     llm_model: str = "llama3.1"
